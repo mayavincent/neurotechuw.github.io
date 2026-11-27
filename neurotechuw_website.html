@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroTech UW</title>
+<meta name="description" content="NeuroTech UW: the neurotechnology student organization at the University of Wisconsin–Madison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, advanced neuroengineering lab, welcoming to beginners
+   IDEA: an oscilloscope / lab console; the page is a live neural recording you can play with
+   PICTURE: glowing signal trace in the hero, a BCI pipeline you click through, a signal atlas (EEG, EMG, spikes)
+   COLOUR and TYPE: midnight plum ground, electric violet + lavender glow; Archivo headings, Inter body
+   LAYOUT: nav, hero, about, pipeline, signal atlas, focus areas, projects, events, team, partners, join */
+
+/* ============================================================
+   EASY CUSTOMIZATION: every color and font on the site is here.
+   ============================================================ */
+:root{
+  --bg: #1B1724;          /* midnight plum: page background */
+  --bg-deep: #16131D;     /* darker plum: hero and panels */
+  --panel: #221D2C;       /* card background */
+  --line: #353044;        /* thin borders */
+  --violet: #7D68C4;      /* electric violet: buttons, active states */
+  --lavender: #C4B8E6;    /* neural lavender: glow, highlights, logo dots */
+  --blue: #6F8CCB;        /* electric blue: accents, lines */
+  --blue-light: #9CB0DD;
+  --blue-deep: #4A68B0;   /* deeper blue for buttons (white text stays readable) */  /* lighter blue for text: dates, roles, links */
+  --lilac: #E9E2FF;       /* soft lilac: light text accents */
+  --ink: #F4F2F7;         /* white: main text */
+  --muted: #B3ADC2;       /* secondary text */
+  --heading-font: 'Libre Franklin', system-ui, sans-serif;
+  --body-font: 'Libre Franklin', system-ui, sans-serif;
+}
+/* ============================================================ */
+
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh,72px) + 8px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body-font);overflow-x:clip}
+h1,h2,h3{font-family:var(--heading-font);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);font-weight:700;letter-spacing:-.5px}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(56px,8vw,104px) max(5vw,16px)}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-top:14px}
+.label{font-size:13px;font-weight:600;color:var(--blue-light)}
+
+
+/* Nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(17,12,30,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--heading-font);font-weight:600;font-size:20px}
+.brand svg{width:46px;height:38px;color:var(--ink)}
+.brand b{color:var(--lavender)}
+.links{display:flex;gap:2px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:10px;color:var(--muted)}
+.links a:hover{color:var(--blue-light);background:var(--panel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;background:var(--blue-deep);color:#fff;text-decoration:none;font-weight:600;border:0;font:600 16px var(--body-font);cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--blue-light)}
+:focus-visible{outline:3px solid var(--lavender);outline-offset:3px}
+
+/* Hero */
+.hero{background:var(--bg-deep);padding-bottom:clamp(40px,6vw,72px)}
+.hero h1{font-size:clamp(46px,8vw,96px);font-weight:600;letter-spacing:-.5px}
+.hero{text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - var(--navh,72px))}
+.hero p{font-size:clamp(18px,1.9vw,22px);color:var(--muted);max-width:780px;margin:20px auto 0;line-height:1.6}
+.hero .cta{justify-content:center}
+.hero .scope{text-align:left}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.scope{position:relative;margin-top:clamp(36px,5vw,60px);height:clamp(90px,12vw,140px)}
+.scope canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.scope .tag{position:absolute;left:16px;top:12px;font-size:13px;color:var(--muted)}
+.scope .live{position:absolute;right:16px;top:12px;font-size:13px;color:var(--lavender);display:flex;align-items:center;gap:8px}
+.dotlive{width:9px;height:9px;border-radius:50%;background:var(--lavender);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero p:first-of-type{margin-top:0}
+
+[data-view][hidden]{display:none}
+main{min-height:calc(100vh - var(--navh,72px) - 80px)}
+.links a[aria-current=page]{color:var(--blue-light)}
+
+.homebrand{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:28px}
+.homebrand svg{width:clamp(96px,12vw,140px);height:auto;aspect-ratio:260/220;color:var(--ink)}
+.homebrand h1{font-size:clamp(40px,6.5vw,72px);font-weight:700;letter-spacing:-.5px;color:var(--ink)}
+
+/* About */
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px;align-items:start}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat strong{display:block;font-family:var(--heading-font);font-size:clamp(22px,3vw,30px);font-weight:600;color:var(--lavender)}
+.stat span{font-size:14px;color:var(--muted)}
+
+/* Community */
+.flist{list-style:none;margin:36px 0 0;padding:0;max-width:760px;border-top:1px solid var(--line)}
+.flist>li{padding:18px 0 18px 30px;border-bottom:1px solid var(--line);position:relative}
+.flist li::before{content:"";position:absolute;left:4px;top:27px;width:10px;height:10px;border-radius:50%;background:var(--blue-light)}
+.flist strong{font-family:var(--heading-font);font-size:20px;font-weight:600}
+.flist span{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.flist ul{list-style:none;margin:12px 0 0;padding:0}
+.flist ul li{position:relative;padding:8px 0 8px 26px}
+.flist ul li::before{left:2px;top:17px;width:8px;height:8px;background:var(--lavender)}
+.flist ul strong{font-size:17px}
+
+/* Shared panel */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,36px);margin-top:36px}
+.deep{background:var(--bg-deep)}
+
+/* Pipeline */
+.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);position:relative}
+.pipe::before{content:"";position:absolute;left:16%;right:16%;top:50%;height:2px;background:var(--blue);opacity:.6}
+.stage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:120px;justify-content:center;border-radius:18px;border:1.5px solid var(--line);background:var(--bg-deep);color:var(--muted);font:600 15px var(--body-font);cursor:pointer;padding:16px 8px}
+.stage svg{width:30px;height:30px}
+.stage:hover{border-color:var(--lavender);color:var(--ink)}
+.stage[aria-pressed=true]{background:#2F2844;border-color:var(--blue-light);color:var(--ink)}
+.detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:30px;padding-top:28px;border-top:1px solid var(--line)}
+.detail h3{font-size:clamp(24px,3vw,32px);margin-top:8px}
+.detail p{color:var(--muted);margin-top:12px}
+.facts{display:grid;gap:10px}
+.fact{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg-deep)}
+.fact span{display:block;font-size:13px;color:var(--muted)}
+.fact strong{font-weight:600}
+
+/* Signal atlas */
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--muted);font:600 15px var(--body-font);cursor:pointer}
+.chip:hover{border-color:var(--lavender);color:var(--ink)}
+.chip[aria-pressed=true]{background:rgba(111,140,203,.28);border-color:var(--blue-light);color:var(--ink)}
+.sighead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:28px}
+.sighead h3{font-size:clamp(24px,3vw,32px)}
+.chart{position:relative;height:clamp(180px,24vw,260px);margin-top:18px;border:1px solid var(--line);border-radius:16px;background-color:var(--bg-deep);overflow:hidden;
+  }
+.chart canvas{position:absolute;inset:0;width:100%;height:100%}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px}
+.sigfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:22px}
+
+/* Focus areas */
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:36px}
+.area{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .2s,transform .2s}
+.area:hover{border-color:var(--lavender);transform:translateY(-2px)}
+.area p{color:var(--muted);font-size:15px;margin-top:8px}
+.area .label{display:block;margin-bottom:10px}
+
+/* Projects */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:36px}
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.proj p{color:var(--muted);font-size:15px}
+
+/* Events */
+.events{margin-top:32px;border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.ev time{font-family:var(--heading-font);font-weight:700;font-size:18px;white-space:nowrap;color:var(--blue-light)}
+.ev p{color:var(--muted);font-size:15px;margin-top:4px}
+@media (max-width:600px){.ev{grid-template-columns:1fr;gap:4px}}
+
+/* Founders: always side by side */
+.founders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,18px);margin-top:36px}
+.founder{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,28px)}
+.founder .avatar{width:clamp(80px,14vw,120px);height:clamp(80px,14vw,120px);flex:none;margin:0;border-color:var(--blue-light)}
+.founder h3{font-size:clamp(17px,2.4vw,24px)}
+.founder .role{color:var(--blue-light);font-weight:600;font-size:clamp(13px,1.6vw,15px);margin-top:4px}
+.founder p{color:var(--muted);font-size:clamp(13px,1.5vw,15px);margin-top:8px}
+
+/* Rest of team: one per row */
+.team{list-style:none;margin:24px 0 0;padding:0;max-width:640px;border-top:1px solid var(--line)}
+.person{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.person .avatar{width:56px;flex:none;margin:0}
+.avatar{aspect-ratio:1;border-radius:50%;background:var(--panel);border:1.5px solid var(--line);display:grid;place-items:center}
+.avatar svg{width:42%;color:var(--lavender);opacity:.7}
+.person strong{display:block;font-weight:600}
+.person span{font-size:14px;color:var(--muted)}
+
+/* Partners */
+.partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:32px}
+.partner{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--panel)}
+.partner p{color:var(--muted);font-size:15px;margin-top:6px}
+
+/* Join */
+.join{background:var(--bg-deep)}
+.join .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px;align-items:center}
+.join p{color:var(--muted);font-size:17px;margin-top:14px;max-width:560px}
+.contact{display:grid;gap:10px}
+.contact a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:54px;padding:0 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;font-weight:600;background:rgba(33,26,54,.7)}
+.contact a:hover{border-color:var(--blue-light)}
+.contact small{color:var(--muted);font-weight:400;overflow-wrap:anywhere;text-align:right}
+
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1px solid var(--line);background:var(--bg-deep)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:600px){.scope .tag{display:none}nav .wrap{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:4px;padding-block:8px}.links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-6px}.links::-webkit-scrollbar{display:none}.links a{flex:none;padding:8px 10px}.pipe::before{display:none}.stage{min-height:96px;font-size:13px}.stats{grid-template-columns:1fr 1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 260 220">
+    <path d="M10 110 L40 110 L62 40 L100 180 L130 80 L160 180 L198 40 L220 110 L250 110" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="var(--lavender)"><circle cx="62" cy="40" r="17"/><circle cx="100" cy="180" r="17"/><circle cx="130" cy="80" r="17"/><circle cx="160" cy="180" r="17"/><circle cx="198" cy="40" r="17"/></g>
+  </symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="NeuroTech UW home">
+      <svg role="img" aria-label="NeuroTech UW logo"><use href="#mark"/></svg>
+      <span>NeuroTech <b>UW</b></span>
+    </a>
+    <div class="links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#community">Community</a>
+      <a href="#explore">Explore</a>
+      <a href="#projects">Projects</a>
+      <a href="#events">Events</a>
+      <a href="#team">Team</a>
+      <a href="#join">Join</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero band" id="top" data-view="home">
+  <div class="wrap">
+    <div class="homebrand">
+      <svg role="img" aria-label="NeuroTech UW logo"><use href="#mark"/></svg>
+      <h1>NeuroTech UW</h1>
+    </div>
+    <p>NeuroTech UW is the neurotechnology student organization at the University of Wisconsin–Madison. We build brain-computer interfaces, decode neural data, and explore how technology can understand and heal the brain.</p>
+    <div class="cta">
+      <a class="btn" href="#join">Join the club</a>
+      <a class="btn ghost" href="#explore">Explore neurotech</a>
+    </div>
+    <div class="scope" aria-hidden="true"><canvas id="heroCanvas"></canvas></div>
+  </div>
+</header>
+
+<section class="band" id="about" data-view="about">
+  <div class="wrap about">
+    <div>
+      <h2>Where neuroscience, engineering, and computing meet</h2>
+    </div>
+    <div>
+      <p class="lead" style="margin-top:0">We bring together students from every major and experience level, from computer science and engineering to neuroscience, biology, psychology, and medicine, through hands-on projects, workshops, and talks with researchers. As part of the NeuroTechX Student Clubs network, we connect members to a global neurotech community.</p>
+      <ul class="flist">
+        <li><strong>All majors welcome</strong><span>No experience needed.</span></li>
+        <li><strong>$0 membership dues</strong><span>Free to join.</span></li>
+        <li><strong>Global network</strong><span>Part of the NeuroTechX Student Clubs network.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band deep" id="community" data-view="community">
+  <div class="wrap">
+    <h2 style="font-size:clamp(34px,5vw,56px)">Built by many disciplines.</h2>
+    <p class="lead">Neuroscientists, computer scientists, engineers, mathematicians, biologists, psychologists, entrepreneurs, and more all have a role in neurotech.</p>
+    <ul class="flist">
+      <li><strong>Neuroscience</strong><span>Understanding how neurons and brain circuits work.</span></li>
+      <li><strong>Computer science</strong><span>Writing the software, machine learning, and AI that decode neural data.</span></li>
+      <li><strong>Engineering</strong><span>Building the devices that connect to the nervous system.</span>
+        <ul>
+          <li><strong>Biomedical engineering</strong><span>Designing safe devices and therapies for the body.</span></li>
+          <li><strong>Electrical engineering</strong><span>Building the electrodes, amplifiers, and circuits that record the brain.</span></li>
+        </ul>
+      </li>
+      <li><strong>Mathematics</strong><span>Modeling signals and the dynamics of neural systems.</span></li>
+      <li><strong>Biology</strong><span>Studying the cells and tissue that neurotech interacts with.</span></li>
+      <li><strong>Psychology</strong><span>Connecting brain activity to thought, emotion, and behavior.</span></li>
+      <li><strong>Business</strong><span>Turning ideas into startups and real-world impact.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="pipeline" data-view="explore">
+  <div class="wrap">
+    <h2>How a brain-computer interface works</h2>
+    <p class="lead">Select each stage to see what happens as a thought becomes an action.</p>
+    <div class="panel">
+      <div class="pipe" role="group" aria-label="BCI stages" id="pipe"></div>
+      <div class="detail" id="stageDetail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band deep" id="atlas" data-view="explore">
+  <div class="wrap">
+    <h2>Inside the signal</h2>
+    <p class="lead">Explore different types of bioelectrical recordings. Select a signal to change the visualization and learn what's being measured.</p>
+    <div class="panel">
+      <div class="chips" role="group" aria-label="Recording type" id="chips"></div>
+      <div class="sighead">
+        <div><span class="label" id="sigSub"></span><h3 id="sigTitle" style="margin-top:6px"></h3></div>
+      </div>
+      <div class="chart" aria-hidden="true"><canvas id="sigCanvas"></canvas></div>
+      <div class="axis"><span>0 s</span><span>Illustrative signal</span><span>4 s</span></div>
+      <div class="sigfacts" id="sigFacts"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band deep" id="focus" data-view="about">
+  <div class="wrap">
+    <h2>What we explore</h2>
+    <p class="lead">The full range of neurotechnology, from reading the brain to healing it.</p>
+    <ul class="flist" id="areas"></ul>
+  </div>
+</section>
+
+<section class="band deep" id="projects" data-view="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lead">Small teams work on real neural data and tools each semester. Any member can propose a project.</p>
+    <div class="grid2" id="projList"></div>
+  </div>
+</section>
+
+<section class="band" id="events" data-view="events">
+  <div class="wrap">
+    <h2>Events</h2>
+    <p class="lead">Workshops, speakers, lab tours, and demos. Full schedule coming soon.</p>
+    <div class="events" id="evList"></div>
+  </div>
+</section>
+
+<section class="band deep" id="team" data-view="team">
+  <div class="wrap">
+    <h2>Our team</h2>
+    <div class="founders" id="founderList"></div>
+    <ul class="team" id="teamList"></ul>
+  </div>
+</section>
+
+<section class="band" id="partners" data-view="team">
+  <div class="wrap">
+    <h2>Partners</h2>
+    <div class="partners">
+      <div class="partner"><h3>NeuroTechX</h3><p>Member of the NeuroTechX Student Clubs network, a global community of neurotech student clubs.</p></div>
+      <div class="partner"><h3>Prof. Justin Williams</h3><p>Faculty advisor, Department of Biomedical Engineering, UW–Madison.</p></div>
+      <div class="partner"><h3>[Partner name]</h3><p>[Add a UW department, lab, or sponsor here.]</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band join" id="join" data-view="join">
+  <div class="wrap">
+    <div>
+      <h2>Join NeuroTech UW</h2>
+      <p>No experience needed and no dues. Fill out a short application about what interests you, and we'll match you with projects and events.</p>
+      <div class="cta"><a class="btn" href="[APPLICATION LINK]">Apply to join</a></div>
+    </div>
+    <div class="contact">
+      <a href="mailto:neurotechuw@outlook.com">Email <small>neurotechuw@outlook.com</small></a>
+      <a href="https://discord.gg/ZPppNk6Sq">Discord <small>Join our server</small></a>
+      <a href="https://www.instagram.com/neurotechuw/">Instagram <small>@neurotechuw</small></a>
+      <a href="[WIN PAGE LINK]">WIN <small>Our UW org page</small></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 NeuroTech UW · University of Wisconsin–Madison</span>
+    <span>A registered student organization</span>
+  </div>
+</footer>
+
+<script>
+{
+  /* ---- EDIT CONTENT HERE ---- */
+  const stages = [
+    {name:'Record', icon:'<circle cx="12" cy="12" r="5" fill="currentColor"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+     step:'Stage 1 · Acquisition', title:'Recording neural activity',
+     text:'Electrodes on the scalp (EEG) or in the brain pick up tiny electrical signals produced when groups of neurons fire.',
+     facts:[['Measures','Voltage changes from neurons'],['Tools','EEG headsets, electrode arrays'],['Challenge','Signals are tiny and noisy']]},
+    {name:'Decode', icon:'<path d="M3 12h4l2-6 3 12 3-9 2 3h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+     step:'Stage 2 · Signal processing', title:'Decoding intent',
+     text:'Filters clean up the raw signal, then machine learning models learn which patterns of activity match what a person is thinking or trying to do.',
+     facts:[['Methods','Filtering, feature extraction, ML'],['Output','A predicted intention or movement'],['Skills','Python, signal processing, AI']]},
+    {name:'Respond', icon:'<path d="M6 18 18 6M9 6h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+     step:'Stage 3 · Output', title:'Turning thought into action',
+     text:'The decoded intent controls a device, like moving a cursor, a robotic arm, or a prosthetic, and feedback helps the user and the model improve together.',
+     facts:[['Examples','Cursors, prosthetics, speech devices'],['Loop','Feedback trains user and model'],['Impact','Restoring movement and communication']]}
+  ];
+  const signals = [
+    {id:'eeg', name:'EEG', title:'Electroencephalography', sub:'Brain activity from the scalp',
+     facts:[['Measures','Summed activity of millions of neurons'],['Signal source','Cortex, through the skull'],['Typical use','Sleep, attention, non-invasive BCIs']]},
+    {id:'emg', name:'EMG', title:'Electromyography', sub:'Skeletal muscle electrical activity',
+     facts:[['Measures','Muscle electrical potential'],['Signal source','Motor unit activity'],['Typical use','Movement, prosthetic control']]},
+    {id:'spike', name:'Spike train', title:'Extracellular spike train', sub:'Action potential events',
+     facts:[['Measures','Individual neuron firing'],['Signal source','Neurons near an implanted electrode'],['Typical use','High-precision BCIs, neural decoding']]}
+  ];
+  const areas = [
+    ['Recording the brain','EEG and neuroimaging: capturing brain activity.'],
+    ['Understanding it','Computational neuroscience and neuroinformatics.'],
+    ['Brain-inspired tech','Neuromorphic computing and brain-inspired AI.'],
+    ['Interfacing with it','Brain-computer interfaces and neuroprosthetics.'],
+    ['Modulating it','Neurostimulation and optogenetics.'],
+    ['Repairing and modeling it','Neural tissue engineering, brain organoids, and regenerative neuroscience.'],
+    ['Applying it to health','Neurofeedback, cognitive enhancement, and whole-person brain health.']
+  ];
+  const projects = [
+    ['Neural decoding','Decoding hand movement from motor cortex','Train models to predict hand movement from recorded motor-cortex spikes using public datasets.'],
+    ['EEG','Brain-controlled demo','Build a simple brain-computer interface with a low-cost EEG headset, like a focus tracker or a game you control with your mind.'],
+    ['Neuromorphic','Spiking neural networks','Explore brain-inspired AI by building and training spiking neural networks.'],
+    ['Your idea','Propose a project','Have an idea? Members can pitch projects to our Project Managers and Co-Presidents.']
+  ];
+  const events = [
+    ['[Date]','Kickoff and NeuroTech 101','Meet the club and get an intro to neurotechnology.'],
+    ['[Date]','Workshop: Python for neural data','A beginner-friendly, hands-on session.'],
+    ['[Date]','Speaker: [Speaker name]','A talk from a UW–Madison researcher.'],
+    ['[Date]','Lab tour: [Lab name]','See neurotech research up close.']
+  ];
+  const founders = [
+    ['Maya Vincent','Co-Founder & Co-President','Computer Science, Class of 2029. [Add a sentence about your interests in neurotech and why you started the club.]'],
+    ['Aizada Yernar','Co-Founder & Co-President','Neurobiology and Economics, Class of 2030. [Add a sentence about Aizada\u2019s interests in neurotech and why she started the club.]']
+  ];
+  const team = [
+    ['[Name]','Research Lead'],['[Name]','Operations Lead'],
+    ['[Name]','Finance Lead'],['[Name]','Outreach Lead'],['[Name]','Marketing Lead']
+  ];
+  /* --------------------------- */
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const facts = f => `<div class="facts">${f.map(([k,v])=>`<div class="fact"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('')}</div>`;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Keep anchor links from hiding headings under the sticky menu */
+  const navEl = document.querySelector('nav');
+  const setNav = () => document.documentElement.style.setProperty('--navh', navEl.offsetHeight + 'px');
+  const navRO = new ResizeObserver(setNav); navRO.observe(navEl); setNav();
+
+  /* Tabs: each menu item shows its own page */
+  const viewEls = [...document.querySelectorAll('[data-view]')];
+  const names = new Set(viewEls.map(el => el.dataset.view));
+  const navLinks = [...document.querySelectorAll('.links a')];
+  const show = () => {
+    const h = location.hash.slice(1);
+    const name = names.has(h) ? h : 'home';
+    viewEls.forEach(el => { el.hidden = el.dataset.view !== name; });
+    navLinks.forEach(a => a.getAttribute('href') === '#' + name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    window.scrollTo({top: 0, behavior: 'auto'});
+    const cur = navLinks.find(l => l.hasAttribute('aria-current')); if (cur) cur.scrollIntoView({block:'nearest', inline:'center'});
+    window.dispatchEvent(new Event('resize'));
+  };
+  window.addEventListener('hashchange', show);
+  show();
+
+  /* Pipeline */
+  let stage = 0;
+  const pipe = $('pipe');
+  pipe.innerHTML = stages.map((s,i)=>`<button class="stage" type="button" aria-pressed="${i===0}" data-i="${i}"><svg viewBox="0 0 24 24" aria-hidden="true">${s.icon}</svg>${esc(s.name)}</button>`).join('');
+  const showStage = i => {
+    stage = i;
+    pipe.querySelectorAll('.stage').forEach((b,j)=>b.setAttribute('aria-pressed', j===i));
+    const s = stages[i];
+    $('stageDetail').innerHTML = `<div><span class="label">${esc(s.step)}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>${facts(s.facts)}`;
+  };
+  pipe.addEventListener('click', e => { const b = e.target.closest('.stage'); if (b) showStage(+b.dataset.i); });
+  showStage(0);
+
+  /* Signal generators: value in -1..1 for time t (seconds) */
+  const gen = {
+    eeg: t => 0.45*Math.sin(2*Math.PI*10*t) + 0.25*Math.sin(2*Math.PI*6*t+1) + 0.15*Math.sin(2*Math.PI*21*t) + 0.12*(Math.sin(t*137)*Math.sin(t*91)),
+    emg: t => { const burst = Math.max(0, Math.sin(2*Math.PI*0.6*t)) ** 3; return (0.12 + 0.85*burst) * (Math.sin(t*523)*Math.cos(t*311)+Math.sin(t*977)*0.6) * 0.75; },
+    spike: t => { const p = (t*2.2) % 1; const d = p - 0.5; return d > 0 && d < 0.06 ? Math.sin(d/0.06*Math.PI)*0.95 - (d>0.04?0.3:0) : -0.05 + 0.03*Math.sin(t*300); }
+  };
+  const heroGen = t => { const k = (t*0.55) % 1; const d = (k-0.5)*12; const w = Math.exp(-d*d); return 0.08*Math.sin(t*9) + w*0.9*Math.sin((k-0.5)*60); };
+
+  /* Canvas drawing */
+  function scope(canvas, getFn, opts){
+    const colors = opts.colors || (() => css('--blue-light'));
+    const ctx = canvas.getContext('2d');
+    let W=0, H=0, t0 = performance.now();
+    const size = () => { const r = canvas.getBoundingClientRect(), d = devicePixelRatio || 1; W = r.width; H = r.height; canvas.width = W*d; canvas.height = H*d; ctx.setTransform(d,0,0,d,0,0); };
+    const ro = new ResizeObserver(size); ro.observe(canvas); size();
+    const frame = now => {
+      const fn = getFn(), shift = still ? 0 : (now - t0)/1000 * opts.speed;
+      ctx.clearRect(0,0,W,H);
+      ctx.strokeStyle = colors(); ctx.lineWidth = opts.width; ctx.lineJoin = 'round';
+      
+      ctx.beginPath();
+      const steps = Math.max(200, Math.floor(W*1.5));
+      for (let i=0;i<=steps;i++){
+        const x = i/steps*W, t = i/steps*opts.span + shift;
+        const y = H/2 - fn(t) * H*opts.amp;
+        i ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
+      }
+      ctx.stroke();
+      if (!still) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+
+  /* Signal atlas */
+  let sig = signals[2];
+  const chips = $('chips');
+  chips.innerHTML = signals.map(s=>`<button class="chip" type="button" data-id="${s.id}" aria-pressed="false">${esc(s.name)}</button>`).join('');
+  const showSig = id => {
+    sig = signals.find(s=>s.id===id);
+    chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed', b.dataset.id===id));
+    $('sigTitle').textContent = sig.title; $('sigSub').textContent = sig.sub;
+    $('sigFacts').innerHTML = sig.facts.map(([k,v])=>`<div class="fact"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('');
+  };
+  chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) showSig(b.dataset.id); });
+  showSig('spike');
+
+  scope($('heroCanvas'), () => heroGen, {speed:0.25, span:3.2, amp:0.4, width:1.6, colors: () => css('--blue-light')});
+  scope($('sigCanvas'), () => gen[sig.id], {speed:0.3, span:4, amp:0.4, width:1.8,
+    colors: () => sig.id === 'emg' ? css('--blue-light') : sig.id === 'eeg' ? css('--lavender') : css('--violet')});
+
+  /* Lists */
+  $('areas').innerHTML = areas.map(([t,d])=>`<li><strong>${esc(t)}</strong><span>${esc(d)}</span></li>`).join('');
+  $('projList').innerHTML = projects.map(([k,t,d])=>`<article class="proj"><span class="label">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
+  $('evList').innerHTML = events.map(([d,t,x])=>`<div class="ev"><time>${esc(d)}</time><div><h3>${esc(t)}</h3><p>${esc(x)}</p></div></div>`).join('');
+  $('founderList').innerHTML = founders.map(([n,r,b])=>`<article class="founder"><div class="avatar"><svg aria-hidden="true"><use href="#person"/></svg></div><div><h3>${esc(n)}</h3><div class="role">${esc(r)}</div><p>${esc(b)}</p></div></article>`).join('');
+  $('teamList').innerHTML = team.map(([n,r])=>`<li class="person"><div class="avatar"><svg aria-hidden="true"><use href="#person"/></svg></div><div><strong>${esc(n)}</strong><span>${esc(r)}</span></div></li>`).join('');
+}
+</script>
+</body>
+</html>
