@@ -151,6 +151,7 @@ main{min-height:calc(100vh - var(--navh,72px) - 80px)}
 .sigfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:22px}
 
 /* Explore */
+.pagetitle{font-size:clamp(40px,6vw,64px);margin-bottom:clamp(28px,4vw,48px)}
 .toc{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .toc li{display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-weight:500}
 .toc span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue-deep);color:#fff;font-size:13px;font-weight:700}
@@ -342,7 +343,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band" id="neuron" data-view="explore">
+<section class="band" id="pipeline" data-view="explore">
+  <div class="wrap">
+    <h2 class="pagetitle">Explore</h2>
+    <h2>How a brain-computer interface works</h2>
+    <p class="lead">Record a brain signal, decode what it means, and turn it into action. Select each stage.</p>
+    <div class="panel">
+      <div class="pipe" role="group" aria-label="BCI stages" id="pipe"></div>
+      <div class="detail" id="stageDetail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band deep" id="neuron" data-view="explore">
   <div class="wrap">
     <h2>How neurons fire</h2>
     <p class="lead">Neurons talk in quick electrical pulses called action potentials, or spikes. Every brain signal we record starts here.</p>
@@ -365,7 +378,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band deep" id="regions" data-view="explore">
+<section class="band" id="regions" data-view="explore">
   <div class="wrap">
     <h2>Brain regions</h2>
     <p class="lead">Different parts of the brain handle different jobs, so where you record decides what you can decode. Tap a region.</p>
@@ -396,7 +409,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band" id="recording" data-view="explore">
+<section class="band deep" id="recording" data-view="explore">
   <div class="wrap">
     <h2>Recording the brain</h2>
     <p class="lead">The closer the electrodes get to neurons, the clearer the signal, and the bigger the trade-off. Slide to compare.</p>
@@ -420,7 +433,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band deep" id="waves" data-view="explore">
+<section class="band" id="waves" data-view="explore">
   <div class="wrap">
     <h2>Brain waves</h2>
     <p class="lead">EEG picks up rhythms made by millions of neurons firing together. Each rhythm, or frequency band, goes with a different brain state.</p>
@@ -433,16 +446,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band" id="pipeline" data-view="explore">
-  <div class="wrap">
-    <h2>How a brain-computer interface works</h2>
-    <p class="lead">Put it all together: record the signal, decode what it means, and turn it into action. Select each stage.</p>
-    <div class="panel">
-      <div class="pipe" role="group" aria-label="BCI stages" id="pipe"></div>
-      <div class="detail" id="stageDetail" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
+
 
 <section class="band deep" id="focus" data-view="about">
   <div class="wrap">
