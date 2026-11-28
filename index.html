@@ -217,6 +217,9 @@ input[type=range]{width:100%;accent-color:var(--blue-deep);height:28px;cursor:po
 .avatar svg{width:42%;color:var(--lavender);opacity:.7}
 .person strong{display:block;font-weight:600}
 .person span{font-size:14px;color:var(--muted)}
+.person.open strong{color:var(--blue-light)}
+.teamcta{margin-top:20px;color:var(--muted)}
+.teamcta a{color:var(--blue-light)}
 
 /* Partners */
 .partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:32px}
@@ -467,7 +470,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="band" id="events" data-view="events">
   <div class="wrap">
     <h2>Events</h2>
-    <p class="lead">Workshops, speakers, lab tours, and demos. Full schedule coming soon.</p>
+    <p class="lead">Here's what we have planned. Dates are coming soon, so follow <a href="https://www.instagram.com/neurotechuw/">@neurotechuw</a> and join our <a href="https://discord.gg/gDvz4EHV2t">Discord</a> to hear first.</p>
     <div class="events" id="evList"></div>
   </div>
 </section>
@@ -477,6 +480,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h2>Our team</h2>
     <div class="founders" id="founderList"></div>
     <ul class="team" id="teamList"></ul>
+    <p class="teamcta">Want one of these roles? <a href="https://cglink.me/26M/s263">Apply to join</a> and tell us you're interested.</p>
   </div>
 </section>
 
@@ -486,7 +490,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="partners">
       <div class="partner"><h3>NeuroTechX</h3><p>Member of the NeuroTechX Student Clubs network, a global community of neurotech student clubs.</p></div>
       <div class="partner"><h3>Prof. Justin Williams</h3><p>Faculty advisor, Department of Biomedical Engineering, UW–Madison.</p></div>
-      <div class="partner"><h3>[Partner name]</h3><p>[Add a UW department, lab, or sponsor here.]</p></div>
     </div>
   </div>
 </section>
@@ -502,7 +505,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a href="mailto:neurotechuw@outlook.com">Email <small>neurotechuw@outlook.com</small></a>
       <a href="https://discord.gg/gDvz4EHV2t">Discord <small>Join our server</small></a>
       <a href="https://www.instagram.com/neurotechuw/">Instagram <small>@neurotechuw</small></a>
-      <a href="https://win.wisc.edu/ntuw">WIN <small>Our UW org page</small></a>
     </div>
   </div>
 </section>
@@ -511,8 +513,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 NeuroTech UW · University of Wisconsin–Madison</span>
-    <span>A registered student organization</span>
+    <span>© 2026 NeuroTech UW</span>
+    <span>neurotechuw@outlook.com · @neurotechuw</span>
   </div>
 </footer>
 
@@ -549,18 +551,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     ['Your idea','Propose a project','Have an idea? Members can pitch projects to our Project Managers and Co-Presidents.']
   ];
   const events = [
-    ['[Date]','Kickoff and NeuroTech 101','Meet the club and get an intro to neurotechnology.'],
-    ['[Date]','Workshop: Python for neural data','A beginner-friendly, hands-on session.'],
-    ['[Date]','Speaker: [Speaker name]','A talk from a UW–Madison researcher.'],
-    ['[Date]','Lab tour: [Lab name]','See neurotech research up close.']
+    ['Intro','Kickoff and NeuroTech 101','Meet the club and get an intro to neurotechnology.'],
+    ['Workshop','Python for neural data','A beginner-friendly, hands-on session.'],
+    ['Speaker','Talks from researchers','Hear from UW–Madison researchers working in neurotech.'],
+    ['Lab tour','Lab tours','See neurotech research up close.']
   ];
   const founders = [
-    ['Maya Vincent','Co-Founder & Co-President','Computer Science, Class of 2029. [Add a sentence about your interests in neurotech and why you started the club.]'],
-    ['Aizada Yernar','Co-Founder & Co-President','Neurobiology and Economics, Class of 2030. [Add a sentence about Aizada\u2019s interests in neurotech and why she started the club.]']
+    ['Maya Vincent','Co-Founder & Co-President','Computer Science, Class of 2029'],
+    ['Aizada Yernar','Co-Founder & Co-President','Neurobiology and Economics, Class of 2030']
   ];
   const team = [
-    ['[Name]','Research Lead'],['[Name]','Operations Lead'],
-    ['[Name]','Finance Lead'],['[Name]','Outreach Lead'],['[Name]','Marketing Lead']
+    ['Anirudh Sribhasyam','Research Lead','Computer Science and Biology, Class of 2030'],
+    ['Recruiting!','Operations Lead',''],
+    ['Recruiting!','Finance Lead',''],
+    ['Recruiting!','Outreach Lead',''],
+    ['Recruiting!','Marketing Lead','']
   ];
   /* --------------------------- */
 
@@ -770,7 +775,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   $('projList').innerHTML = projects.map(([k,t,d])=>`<article class="proj"><span class="label">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
   $('evList').innerHTML = events.map(([d,t,x])=>`<div class="ev"><time>${esc(d)}</time><div><h3>${esc(t)}</h3><p>${esc(x)}</p></div></div>`).join('');
   $('founderList').innerHTML = founders.map(([n,r,b])=>`<article class="founder"><div class="avatar"><svg aria-hidden="true"><use href="#person"/></svg></div><div><h3>${esc(n)}</h3><div class="role">${esc(r)}</div><p>${esc(b)}</p></div></article>`).join('');
-  $('teamList').innerHTML = team.map(([n,r])=>`<li class="person"><div class="avatar"><svg aria-hidden="true"><use href="#person"/></svg></div><div><strong>${esc(n)}</strong><span>${esc(r)}</span></div></li>`).join('');
+  $('teamList').innerHTML = team.map(([n,r,d])=>`<li class="person${n==='Recruiting!'?' open':''}"><div class="avatar"><svg aria-hidden="true"><use href="#person"/></svg></div><div><strong>${esc(n)}</strong><span>${esc(r)}${d?' · '+esc(d):''}</span></div></li>`).join('');
 }
 </script>
 </body>
