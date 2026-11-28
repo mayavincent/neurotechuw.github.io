@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>NeuroTech UW</title>
 <meta name="description" content="NeuroTech UW: the neurotechnology student organization at the University of Wisconsin–Madison.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%234A68B0%22/%3E%3Cg%20transform%3D%22translate%285%209%29%20scale%280.208%29%22%3E%3Cpath%20d%3D%22M10%20110%20L40%20110%20L62%2040%20L100%20180%20L130%2080%20L160%20180%20L198%2040%20L220%20110%20L250%20110%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2220%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cg%20fill%3D%22%23C9D6F5%22%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2240%22%20r%3D%2220%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22180%22%20r%3D%2220%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%2280%22%20r%3D%2220%22/%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22180%22%20r%3D%2220%22/%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%2240%22%20r%3D%2220%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
@@ -54,12 +55,16 @@ a{color:inherit}
 
 /* Nav */
 nav{position:sticky;top:0;z-index:10;background:rgba(17,12,30,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--heading-font);font-weight:600;font-size:20px}
 .brand svg{width:46px;height:38px;color:var(--ink)}
 .brand b{color:var(--lavender)}
-.links{display:flex;gap:2px;flex-wrap:wrap}
-.links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:10px;color:var(--muted)}
+.links{display:none;position:absolute;top:calc(100% + 8px);right:max(5vw,16px);flex-direction:column;gap:2px;min-width:220px;padding:8px;background:var(--bg-deep);border:1px solid var(--line);border-radius:14px;box-sizing:border-box}
+.links.open{display:flex}
+.menu-btn{width:46px;height:46px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.menu-btn:hover{border-color:var(--blue-light)}
+.menu-btn svg{width:24px;height:24px}
+.links a{text-decoration:none;font-weight:500;font-size:16px;padding:12px 14px;border-radius:10px;color:var(--muted)}
 .links a:hover{color:var(--blue-light);background:var(--panel)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;background:var(--blue-deep);color:#fff;text-decoration:none;font-weight:600;border:0;font:600 16px var(--body-font);cursor:pointer}
 .btn:hover{filter:brightness(1.12)}
@@ -102,13 +107,15 @@ main{min-height:calc(100vh - var(--navh,72px) - 80px)}
 
 /* Community */
 .flist{list-style:none;margin:36px 0 0;padding:0;max-width:760px;border-top:1px solid var(--line)}
-.flist>li{padding:18px 0 18px 30px;border-bottom:1px solid var(--line);position:relative}
-.flist li::before{content:"";position:absolute;left:4px;top:27px;width:10px;height:10px;border-radius:50%;background:var(--blue-light)}
+.flist>li{padding:18px 0 18px 54px;border-bottom:1px solid var(--line);position:relative;min-height:72px}
+.flist span.ic{position:absolute;left:0;top:18px;margin:0;width:38px;height:38px;border-radius:10px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;color:var(--blue-light)}
+.flist span.ic svg{width:20px;height:20px}
 .flist strong{font-family:var(--heading-font);font-size:20px;font-weight:600}
 .flist span{display:block;color:var(--muted);font-size:15px;margin-top:2px}
 .flist ul{list-style:none;margin:12px 0 0;padding:0}
-.flist ul li{position:relative;padding:8px 0 8px 26px}
-.flist ul li::before{left:2px;top:17px;width:8px;height:8px;background:var(--lavender)}
+.flist ul li{position:relative;padding:10px 0 10px 44px;min-height:52px}
+.flist ul span.ic{top:10px;width:32px;height:32px;color:var(--lavender)}
+.flist ul span.ic svg{width:17px;height:17px}
 .flist ul strong{font-size:17px}
 
 /* Shared panel */
@@ -142,6 +149,37 @@ main{min-height:calc(100vh - var(--navh,72px) - 80px)}
 .chart canvas{position:absolute;inset:0;width:100%;height:100%}
 .axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px}
 .sigfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:22px}
+
+/* Explore */
+.toc{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.toc li{display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-weight:500}
+.toc span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue-deep);color:#fff;font-size:13px;font-weight:700}
+.chart.tall{height:clamp(200px,26vw,280px)}
+.mapwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:start}
+.map svg{width:100%;height:auto;display:block}
+.rg{fill:#2E2840;stroke:#16131D;stroke-width:3;cursor:pointer;transition:fill .2s}
+.rg:hover{fill:#3D3556}
+.rg.on{fill:var(--violet)}
+.stem{fill:#2E2840;stroke:#16131D;stroke-width:3}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+#regionInfo h3,#recInfo h3{font-size:clamp(22px,2.6vw,28px);margin-top:18px}
+#regionInfo p,#recInfo p{color:var(--muted);margin-top:10px}
+#regionInfo .facts,#recInfo .facts{margin-top:16px}
+.slabel{display:block;font-weight:600;margin-bottom:12px}
+input[type=range]{width:100%;accent-color:var(--blue-deep);height:28px;cursor:pointer}
+.ticks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px;font-weight:600;margin-top:6px}
+.ticks span:nth-child(2){text-align:center}.ticks span:last-child{text-align:right}
+.ticks small{font-weight:400;color:var(--muted);font-size:13px}
+.layers svg{width:100%;height:auto;display:block;border-radius:14px;overflow:hidden}
+.l-scalp{fill:#5A4A55}.l-skull{fill:#CFC6B8}.l-brain{fill:#7A5A7E}
+.lkey{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:10px}
+.lkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.k1{background:#5A4A55}.k2{background:#CFC6B8}.k3{background:#7A5A7E}
+.meter{margin-top:12px}
+.meter b{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.meter b em{font-style:normal;color:var(--muted);font-weight:400}
+.bar{height:8px;border-radius:99px;background:var(--bg-deep);border:1px solid var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue-light);border-radius:99px;transition:width .3s}
 
 /* Focus areas */
 .areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:36px}
@@ -196,7 +234,7 @@ main{min-height:calc(100vh - var(--navh,72px) - 80px)}
 footer{padding:28px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1px solid var(--line);background:var(--bg-deep)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-@media (max-width:600px){.scope .tag{display:none}nav .wrap{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:4px;padding-block:8px}.links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-6px}.links::-webkit-scrollbar{display:none}.links a{flex:none;padding:8px 10px}.pipe::before{display:none}.stage{min-height:96px;font-size:13px}.stats{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:600px){.scope .tag{display:none}.links{left:16px;right:16px;min-width:0}.pipe::before{display:none}.stage{min-height:96px;font-size:13px}.stats{grid-template-columns:1fr 1fr 1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -207,6 +245,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <path d="M10 110 L40 110 L62 40 L100 180 L130 80 L160 180 L198 40 L220 110 L250 110" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
     <g fill="var(--lavender)"><circle cx="62" cy="40" r="17"/><circle cx="100" cy="180" r="17"/><circle cx="130" cy="80" r="17"/><circle cx="160" cy="180" r="17"/><circle cx="198" cy="40" r="17"/></g>
   </symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14c2.5.2 4.5 2.3 4.5 5"/></g></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5"/></g></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></g></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3 3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3 3 3 0 0 1-3-3"/></g></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></g></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></g></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></g></symbol>
+  <symbol id="i-sigma" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5H6l6 7-6 7h12"/></g></symbol>
+  <symbol id="i-dna" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 5 10 7 10 12 0 3-1.5 4.5-2 6M17 3c0 5-10 7-10 12 0 3 1.5 4.5 2 6M8 7h8M8 18h8M10 12.5h4"/></g></symbol>
+  <symbol id="i-head" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-4a7 7 0 1 1 9-6.5l2 3.5-2 .8V16a2 2 0 0 1-2 2h-2v3"/></g></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></g></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-6 3 12 3-9 2 3h7"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-6"/></g></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></g></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></g></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></g></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></g></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></g></symbol>
   <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </svg>
 
@@ -216,7 +273,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <svg role="img" aria-label="NeuroTech UW logo"><use href="#mark"/></svg>
       <span>NeuroTech <b>UW</b></span>
     </a>
-    <div class="links">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="links" id="menu">
       <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#community">Community</a>
@@ -253,9 +313,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div>
       <p class="lead" style="margin-top:0">We bring together students from every major and experience level, from computer science and engineering to neuroscience, biology, psychology, and medicine, through hands-on projects, workshops, and talks with researchers. As part of the NeuroTechX Student Clubs network, we connect members to a global neurotech community.</p>
       <ul class="flist">
-        <li><strong>All majors welcome</strong><span>No experience needed.</span></li>
-        <li><strong>$0 membership dues</strong><span>Free to join.</span></li>
-        <li><strong>Global network</strong><span>Part of the NeuroTechX Student Clubs network.</span></li>
+        <li><span class="ic" aria-hidden="true"><svg><use href="#i-people"/></svg></span><strong>All majors welcome</strong><span>No experience needed.</span></li>
+        <li><span class="ic" aria-hidden="true"><svg><use href="#i-tag"/></svg></span><strong>$0 membership dues</strong><span>Free to join.</span></li>
+        <li><span class="ic" aria-hidden="true"><svg><use href="#i-globe"/></svg></span><strong>Global network</strong><span>Part of the NeuroTechX Student Clubs network.</span></li>
       </ul>
     </div>
   </div>
@@ -266,45 +326,134 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h2 style="font-size:clamp(34px,5vw,56px)">Built by many disciplines.</h2>
     <p class="lead">Neuroscientists, computer scientists, engineers, mathematicians, biologists, psychologists, entrepreneurs, and more all have a role in neurotech.</p>
     <ul class="flist">
-      <li><strong>Neuroscience</strong><span>Understanding how neurons and brain circuits work.</span></li>
-      <li><strong>Computer science</strong><span>Writing the software, machine learning, and AI that decode neural data.</span></li>
-      <li><strong>Engineering</strong><span>Building the devices that connect to the nervous system.</span>
+      <li><span class="ic" aria-hidden="true"><svg><use href="#i-brain"/></svg></span><strong>Neuroscience</strong><span>Understanding how neurons and brain circuits work.</span></li>
+      <li><span class="ic" aria-hidden="true"><svg><use href="#i-code"/></svg></span><strong>Computer science</strong><span>Writing the software, machine learning, and AI that decode neural data.</span></li>
+      <li><span class="ic" aria-hidden="true"><svg><use href="#i-gear"/></svg></span><strong>Engineering</strong><span>Building the devices that connect to the nervous system.</span>
         <ul>
-          <li><strong>Biomedical engineering</strong><span>Designing safe devices and therapies for the body.</span></li>
-          <li><strong>Electrical engineering</strong><span>Building the electrodes, amplifiers, and circuits that record the brain.</span></li>
+          <li><span class="ic" aria-hidden="true"><svg><use href="#i-pulse"/></svg></span><strong>Biomedical engineering</strong><span>Designing safe devices and therapies for the body.</span></li>
+          <li><span class="ic" aria-hidden="true"><svg><use href="#i-bolt"/></svg></span><strong>Electrical engineering</strong><span>Building the electrodes, amplifiers, and circuits that record the brain.</span></li>
         </ul>
       </li>
-      <li><strong>Mathematics</strong><span>Modeling signals and the dynamics of neural systems.</span></li>
-      <li><strong>Biology</strong><span>Studying the cells and tissue that neurotech interacts with.</span></li>
-      <li><strong>Psychology</strong><span>Connecting brain activity to thought, emotion, and behavior.</span></li>
-      <li><strong>Business and entrepreneurship</strong><span>Turning ideas into startups and real-world impact.</span></li>
+      <li><span class="ic" aria-hidden="true"><svg><use href="#i-sigma"/></svg></span><strong>Mathematics</strong><span>Modeling signals and the dynamics of neural systems.</span></li>
+      <li><span class="ic" aria-hidden="true"><svg><use href="#i-dna"/></svg></span><strong>Biology</strong><span>Studying the cells and tissue that neurotech interacts with.</span></li>
+      <li><span class="ic" aria-hidden="true"><svg><use href="#i-head"/></svg></span><strong>Psychology</strong><span>Connecting brain activity to thought, emotion, and behavior.</span></li>
+      <li><span class="ic" aria-hidden="true"><svg><use href="#i-briefcase"/></svg></span><strong>Business and entrepreneurship</strong><span>Turning ideas into startups and real-world impact.</span></li>
     </ul>
   </div>
 </section>
 
-<section class="band" id="pipeline" data-view="explore">
+<section class="band" id="explore-intro" data-view="explore">
   <div class="wrap">
-    <h2>How a brain-computer interface works</h2>
-    <p class="lead">Select each stage to see what happens as a thought becomes an action.</p>
+    <h2>Explore neurotech</h2>
+    <p class="lead">Five basics behind every project we build. Tap, slide, and click to see how they work.</p>
+    <ol class="toc">
+      <li><span>1</span>How neurons fire</li>
+      <li><span>2</span>Brain regions</li>
+      <li><span>3</span>Recording the brain</li>
+      <li><span>4</span>Brain waves</li>
+      <li><span>5</span>How a BCI works</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band deep" id="neuron" data-view="explore">
+  <div class="wrap">
+    <h2>1. How neurons fire</h2>
+    <p class="lead">Neurons talk in quick electrical pulses called action potentials, or spikes. Every brain signal we record starts here.</p>
     <div class="panel">
-      <div class="pipe" role="group" aria-label="BCI stages" id="pipe"></div>
-      <div class="detail" id="stageDetail" aria-live="polite"></div>
+      <div class="chips" role="group" aria-label="Stimulate the neuron">
+        <button class="chip" type="button" id="weakBtn">Small stimulus</button>
+        <button class="chip" type="button" id="strongBtn">Strong stimulus</button>
+      </div>
+      <div class="chart tall" aria-hidden="true"><canvas id="neuronCanvas"></canvas></div>
+      <div class="axis"><span>Membrane voltage over time</span><span id="neuronState">Resting at −70 mV</span></div>
+      <div class="detail">
+        <div><h3>All or nothing</h3><p>A small push isn't enough: the voltage bumps up and settles back. Once a push crosses the threshold (about −55 mV), sodium rushes in and the neuron fires a full spike to around +30 mV, then potassium flows out and it resets. The whole spike takes about 1–2 milliseconds.</p></div>
+        <div class="facts">
+          <div class="fact"><span>Resting voltage</span><strong>About −70 mV</strong></div>
+          <div class="fact"><span>Threshold</span><strong>About −55 mV</strong></div>
+          <div class="fact"><span>In our projects</span><strong>Spike decoding and spiking neural networks both use these pulses</strong></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band deep" id="atlas" data-view="explore">
+<section class="band" id="regions" data-view="explore">
   <div class="wrap">
-    <h2>Inside the signal</h2>
-    <p class="lead">Explore different types of bioelectrical recordings. Select a signal to change the visualization and learn what's being measured.</p>
+    <h2>2. Brain regions</h2>
+    <p class="lead">Different parts of the brain handle different jobs, so where you record decides what you can decode. Tap a region.</p>
     <div class="panel">
-      <div class="chips" role="group" aria-label="Recording type" id="chips"></div>
-      <div class="sighead">
-        <div><span class="label" id="sigSub"></span><h3 id="sigTitle" style="margin-top:6px"></h3></div>
+      <div class="mapwrap">
+        <div class="map">
+          <svg viewBox="0 0 400 300" role="group" aria-label="Simplified side view of the brain">
+            <defs><clipPath id="brainClip"><path d="M58 172C48 104 108 42 200 40C292 38 352 92 352 150C356 190 334 212 304 218C284 236 250 250 214 248C186 266 130 262 110 240C80 230 60 205 58 172Z"/></clipPath></defs>
+            <ellipse class="rg" data-r="cerebellum" cx="292" cy="244" rx="46" ry="26"/>
+            <path d="M232 250L246 292L264 292L258 246Z" class="stem"/>
+            <g clip-path="url(#brainClip)" id="regionShapes">
+              <polygon class="rg" data-r="frontal" points="0,0 168,0 136,205 0,205"/>
+              <polygon class="rg" data-r="motor" points="168,0 196,0 164,205 136,205"/>
+              <polygon class="rg" data-r="sensory" points="196,0 224,0 192,210 164,205"/>
+              <polygon class="rg" data-r="parietal" points="224,0 292,0 290,222 192,210"/>
+              <polygon class="rg" data-r="occipital" points="292,0 400,0 400,300 290,300"/>
+              <polygon class="rg" data-r="temporal" points="40,196 136,190 200,200 290,226 290,300 0,300"/>
+            </g>
+          </svg>
+          <p class="note">Simplified side view. The front of the head is on the left.</p>
+        </div>
+        <div>
+          <div class="chips" role="group" aria-label="Brain regions" id="regionChips"></div>
+          <div id="regionInfo" aria-live="polite"></div>
+        </div>
       </div>
-      <div class="chart" aria-hidden="true"><canvas id="sigCanvas"></canvas></div>
-      <div class="axis"><span>0 s</span><span>Illustrative signal</span><span>4 s</span></div>
-      <div class="sigfacts" id="sigFacts"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band deep" id="recording" data-view="explore">
+  <div class="wrap">
+    <h2>3. Recording the brain</h2>
+    <p class="lead">The closer the electrodes get to neurons, the clearer the signal, and the bigger the trade-off. Slide to compare.</p>
+    <div class="panel">
+      <label class="slabel" for="recSlider">How close to the neurons?</label>
+      <input type="range" id="recSlider" min="0" max="2" step="1" value="0">
+      <div class="ticks"><span>EEG<br><small>on the scalp</small></span><span>ECoG<br><small>on the brain's surface</small></span><span>Implanted arrays<br><small>inside the brain</small></span></div>
+      <div class="detail">
+        <div class="layers" aria-hidden="true">
+          <svg viewBox="0 0 300 200" id="layerSvg">
+            <rect x="0" y="20" width="300" height="34" class="l-scalp"/>
+            <rect x="0" y="54" width="300" height="34" class="l-skull"/>
+            <rect x="0" y="88" width="300" height="112" class="l-brain"/>
+            <g id="elec"></g>
+          </svg>
+          <div class="lkey"><span><i class="k1"></i>Scalp</span><span><i class="k2"></i>Skull</span><span><i class="k3"></i>Brain</span></div>
+        </div>
+        <div id="recInfo" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="waves" data-view="explore">
+  <div class="wrap">
+    <h2>4. Brain waves</h2>
+    <p class="lead">EEG picks up rhythms made by millions of neurons firing together. Each rhythm, or frequency band, goes with a different brain state.</p>
+    <div class="panel">
+      <div class="chips" role="group" aria-label="Brain wave bands" id="waveChips"></div>
+      <div class="chart" aria-hidden="true"><canvas id="waveCanvas"></canvas></div>
+      <div class="axis"><span>0 s</span><span>Simplified 1-second view</span><span>1 s</span></div>
+      <div class="sigfacts" id="waveInfo" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band deep" id="pipeline" data-view="explore">
+  <div class="wrap">
+    <h2>5. How a brain-computer interface works</h2>
+    <p class="lead">Put it all together: record the signal, decode what it means, and turn it into action. Select each stage.</p>
+    <div class="panel">
+      <div class="pipe" role="group" aria-label="BCI stages" id="pipe"></div>
+      <div class="detail" id="stageDetail" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -357,7 +506,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div>
       <h2>Join NeuroTech UW</h2>
       <p>No experience needed and no dues. Fill out a short application about what interests you, and we'll match you with projects and events.</p>
-      <div class="cta"><a class="btn" href="[APPLICATION LINK]">Apply to join</a></div>
+      <div class="cta"><a class="btn" href="https://cglink.me/26M/s263">Apply to join</a></div>
     </div>
     <div class="contact">
       <a href="mailto:neurotechuw@outlook.com">Email <small>neurotechuw@outlook.com</small></a>
@@ -394,22 +543,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
      text:'The decoded intent controls a device, like moving a cursor, a robotic arm, or a prosthetic, and feedback helps the user and the model improve together.',
      facts:[['Examples','Cursors, prosthetics, speech devices'],['Loop','Feedback trains user and model'],['Impact','Restoring movement and communication']]}
   ];
-  const signals = [
-    {id:'eeg', name:'EEG', title:'Electroencephalography', sub:'Brain activity from the scalp',
-     facts:[['Measures','Summed activity of millions of neurons'],['Signal source','Cortex, through the skull'],['Typical use','Sleep, attention, non-invasive BCIs']]},
-    {id:'emg', name:'EMG', title:'Electromyography', sub:'Skeletal muscle electrical activity',
-     facts:[['Measures','Muscle electrical potential'],['Signal source','Motor unit activity'],['Typical use','Movement, prosthetic control']]},
-    {id:'spike', name:'Spike train', title:'Extracellular spike train', sub:'Action potential events',
-     facts:[['Measures','Individual neuron firing'],['Signal source','Neurons near an implanted electrode'],['Typical use','High-precision BCIs, neural decoding']]}
-  ];
   const areas = [
-    ['Recording the brain','EEG and neuroimaging: capturing brain activity.'],
-    ['Understanding it','Computational neuroscience and neuroinformatics.'],
-    ['Brain-inspired tech','Neuromorphic computing and brain-inspired AI.'],
-    ['Interfacing with it','Brain-computer interfaces and neuroprosthetics.'],
-    ['Modulating it','Neurostimulation and optogenetics.'],
-    ['Repairing and modeling it','Neural tissue engineering, brain organoids, and regenerative neuroscience.'],
-    ['Applying it to health','Neurofeedback, cognitive enhancement, and whole-person brain health.']
+    ['Recording the brain','EEG and neuroimaging: capturing brain activity.','wave'],
+    ['Understanding it','Computational neuroscience and neuroinformatics.','chart'],
+    ['Brain-inspired tech','Neuromorphic computing and brain-inspired AI.','chip'],
+    ['Interfacing with it','Brain-computer interfaces and neuroprosthetics.','plug'],
+    ['Modulating it','Neurostimulation and optogenetics.','spark'],
+    ['Repairing and modeling it','Neural tissue engineering, brain organoids, and regenerative neuroscience.','cross'],
+    ['Applying it to health','Neurofeedback, cognitive enhancement, and whole-person brain health.','heart']
   ];
   const projects = [
     ['Neural decoding','Decoding hand movement from motor cortex','Train models to predict hand movement from recorded motor-cortex spikes using public datasets.'],
@@ -454,10 +595,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     viewEls.forEach(el => { el.hidden = el.dataset.view !== name; });
     navLinks.forEach(a => a.getAttribute('href') === '#' + name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     window.scrollTo({top: 0, behavior: 'auto'});
-    const cur = navLinks.find(l => l.hasAttribute('aria-current')); if (cur) cur.scrollIntoView({block:'nearest', inline:'center'});
     window.dispatchEvent(new Event('resize'));
   };
   window.addEventListener('hashchange', show);
+
+  /* Menu button (three lines) */
+  const menuBtn = document.querySelector('.menu-btn'), menu = $('menu');
+  const setMenu = open => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+  menuBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!menu.classList.contains('open')); });
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', e => { if (!e.target.closest('nav')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
   show();
 
   /* Pipeline */
@@ -473,12 +621,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   pipe.addEventListener('click', e => { const b = e.target.closest('.stage'); if (b) showStage(+b.dataset.i); });
   showStage(0);
 
-  /* Signal generators: value in -1..1 for time t (seconds) */
-  const gen = {
-    eeg: t => 0.45*Math.sin(2*Math.PI*10*t) + 0.25*Math.sin(2*Math.PI*6*t+1) + 0.15*Math.sin(2*Math.PI*21*t) + 0.12*(Math.sin(t*137)*Math.sin(t*91)),
-    emg: t => { const burst = Math.max(0, Math.sin(2*Math.PI*0.6*t)) ** 3; return (0.12 + 0.85*burst) * (Math.sin(t*523)*Math.cos(t*311)+Math.sin(t*977)*0.6) * 0.75; },
-    spike: t => { const p = (t*2.2) % 1; const d = p - 0.5; return d > 0 && d < 0.06 ? Math.sin(d/0.06*Math.PI)*0.95 - (d>0.04?0.3:0) : -0.05 + 0.03*Math.sin(t*300); }
-  };
   const heroGen = t => { const k = (t*0.55) % 1; const d = (k-0.5)*12; const w = Math.exp(-d*d); return 0.08*Math.sin(t*9) + w*0.9*Math.sin((k-0.5)*60); };
 
   /* Canvas drawing */
@@ -506,25 +648,135 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     requestAnimationFrame(frame);
   }
 
-  /* Signal atlas */
-  let sig = signals[2];
-  const chips = $('chips');
-  chips.innerHTML = signals.map(s=>`<button class="chip" type="button" data-id="${s.id}" aria-pressed="false">${esc(s.name)}</button>`).join('');
-  const showSig = id => {
-    sig = signals.find(s=>s.id===id);
-    chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed', b.dataset.id===id));
-    $('sigTitle').textContent = sig.title; $('sigSub').textContent = sig.sub;
-    $('sigFacts').innerHTML = sig.facts.map(([k,v])=>`<div class="fact"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('');
-  };
-  chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) showSig(b.dataset.id); });
-  showSig('spike');
-
   scope($('heroCanvas'), () => heroGen, {speed:0.25, span:3.2, amp:0.4, width:1.6, colors: () => css('--blue-light')});
-  scope($('sigCanvas'), () => gen[sig.id], {speed:0.3, span:4, amp:0.4, width:1.8,
-    colors: () => sig.id === 'emg' ? css('--blue-light') : sig.id === 'eeg' ? css('--lavender') : css('--violet')});
+  /* ---- Explore: 1. Neuron ---- */
+  {
+    const cv = $('neuronCanvas'), ctx = cv.getContext('2d');
+    let W = 0, H = 0;
+    const N = 400, buf = new Array(N).fill(-70);
+    let queue = [];
+    const size = () => { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; W = r.width; H = r.height; cv.width = W*d; cv.height = H*d; ctx.setTransform(d,0,0,d,0,0); draw(); };
+    const yOf = v => { const top = 22, bot = H - 22; return bot - (v + 90) / 130 * (bot - top); }; /* -90..+40 mV */
+    const draw = () => {
+      if (!W) return;
+      ctx.clearRect(0,0,W,H);
+      const left = 74;
+      ctx.font = '12px ' + css('--body-font'); ctx.textBaseline = 'middle';
+      [[30,'+30 mV',false],[-55,'Threshold',true],[-70,'Resting',false]].forEach(([v,l,dash]) => {
+        const y = yOf(v);
+        ctx.strokeStyle = css('--line'); ctx.lineWidth = 1; ctx.setLineDash(dash ? [5,5] : []);
+        ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(W - 8, y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = dash ? css('--blue-light') : css('--muted'); ctx.fillText(l, 8, y);
+      });
+      ctx.strokeStyle = css('--lavender'); ctx.lineWidth = 2; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      buf.forEach((v,i) => { const x = left + i/(N-1)*(W - left - 8), y = yOf(v); i ? ctx.lineTo(x,y) : ctx.moveTo(x,y); });
+      ctx.stroke();
+    };
+    const shape = strong => {
+      const out = [];
+      if (!strong) { for (let i=0;i<40;i++) out.push(-70 + 9*Math.sin(Math.PI*Math.min(i/12,1))*Math.exp(-Math.max(0,i-12)/10)); return out; }
+      for (let i=0;i<10;i++) out.push(-70 + 15*(i/9));              /* rise to threshold */
+      for (let i=1;i<=6;i++) out.push(-55 + 85*(i/6));              /* sodium rush to +30 */
+      for (let i=1;i<=10;i++) out.push(30 - 112*(i/10));            /* potassium out, dip to -82 */
+      for (let i=1;i<=30;i++) out.push(-82 + 12*(1-Math.exp(-i/8))); /* recover to rest */
+      return out;
+    };
+    const state = $('neuronState');
+    const fire = strong => {
+      queue = queue.concat(shape(strong));
+      state.textContent = strong ? 'Threshold crossed: spike!' : 'Below threshold: no spike';
+      if (still) { queue.forEach(v => { buf.shift(); buf.push(v); }); queue = []; draw(); }
+    };
+    $('weakBtn').addEventListener('click', () => fire(false));
+    $('strongBtn').addEventListener('click', () => fire(true));
+    const ro = new ResizeObserver(size); ro.observe(cv); size();
+    let last = 0;
+    const tick = now => {
+      if (now - last > 16) { last = now; buf.shift(); buf.push(queue.length ? queue.shift() : -70 + (Math.random()-0.5)*0.8); draw(); if (!queue.length && state.textContent !== 'Resting at −70 mV' && buf.slice(-60).every(v => Math.abs(v+70) < 2)) state.textContent = 'Resting at −70 mV'; }
+      requestAnimationFrame(tick);
+    };
+    if (!still) requestAnimationFrame(tick);
+  }
+
+  /* ---- Explore: 2. Brain regions ---- */
+  {
+    const regions = [
+      {id:'frontal', name:'Frontal lobe', does:'Planning, decision-making, attention, and personality. The front part is called the prefrontal cortex.', tech:'Frontal EEG is used to track focus and attention.', proj:'EEG focus tracker'},
+      {id:'motor', name:'Motor cortex', does:'Plans and sends commands for voluntary movement. Each strip of it controls a different part of the body.', tech:'The main target for BCIs that let people with paralysis move cursors and robotic arms.', proj:'Decoding hand movement'},
+      {id:'sensory', name:'Somatosensory cortex', does:'Processes touch, pressure, temperature, and body position.', tech:'Stimulating it can give prosthetic limbs a sense of touch.', proj:'Neuroprosthetics'},
+      {id:'parietal', name:'Parietal lobe', does:'Combines senses and tracks where things are in space, including your own body.', tech:'Used in BCI research on reaching and movement planning.', proj:'Neural decoding'},
+      {id:'occipital', name:'Occipital lobe', does:'The visual cortex: processes everything you see.', tech:'Visual responses are some of the easiest EEG signals to detect, so they power many beginner BCIs.', proj:'EEG brain-controlled demo'},
+      {id:'temporal', name:'Temporal lobe', does:'Hearing, language, and memory. The hippocampus sits deep inside it.', tech:'Studied in speech BCIs and in epilepsy research.', proj:'Language and memory research'},
+      {id:'cerebellum', name:'Cerebellum', does:'Coordinates smooth, precise movement and balance.', tech:'Researched for movement disorders and for timing in motor control.', proj:'Movement research'}
+    ];
+    const chipsEl = $('regionChips'), info = $('regionInfo'), shapes = [...document.querySelectorAll('.rg')];
+    chipsEl.innerHTML = regions.map(r => `<button class="chip" type="button" data-r="${r.id}" aria-pressed="false">${esc(r.name)}</button>`).join('');
+    const pick = id => {
+      const r = regions.find(x => x.id === id);
+      shapes.forEach(s => s.classList.toggle('on', s.dataset.r === id));
+      chipsEl.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === id));
+      info.innerHTML = `<h3>${esc(r.name)}</h3><p>${esc(r.does)}</p>${facts([['In neurotech', r.tech],['Related project', r.proj]])}`;
+    };
+    chipsEl.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) pick(b.dataset.r); });
+    shapes.forEach(s => s.addEventListener('click', () => pick(s.dataset.r)));
+    pick('motor');
+  }
+
+  /* ---- Explore: 3. Recording the brain ---- */
+  {
+    const methods = [
+      {name:'EEG (electroencephalography)', where:'Electrodes sit on the scalp, often in a cap or headset.', text:'No surgery and easy to use, but the skull blurs the signal, so EEG picks up the combined activity of millions of neurons rather than single cells.', detail:25, risk:5, ease:95, ex:'Sleep studies, focus tracking, consumer headsets like Muse and OpenBCI', proj:'Our EEG brain-controlled demo'},
+      {name:'ECoG (electrocorticography)', where:'A thin sheet of electrodes rests on the surface of the brain, under the skull.', text:'A much clearer signal than EEG, but it needs surgery. It is most often used in patients who already need brain surgery, such as for epilepsy.', detail:65, risk:60, ease:35, ex:'Epilepsy monitoring, speech BCI research', proj:'Advanced decoding research'},
+      {name:'Implanted electrode arrays', where:'Tiny needle-like electrodes go into the cortex itself.', text:'The most detailed signal: you can record spikes from individual neurons. It also has the most risk, and the body slowly reacts to the implant over time.', detail:95, risk:90, ease:15, ex:'Clinical BCI trials that let people control robotic arms and cursors', proj:'Decoding hand movement from motor cortex spikes'}
+    ];
+    const slider = $('recSlider'), info = $('recInfo'), elec = $('elec');
+    const meter = (l, v, note) => `<div class="meter"><b>${esc(l)}<em>${esc(note)}</em></b><div class="bar"><i style="width:${v}%"></i></div></div>`;
+    const electrodes = i => {
+      const c = css('--blue-light');
+      if (i === 0) return [60,150,240].map(x => `<rect x="${x-16}" y="6" width="32" height="14" rx="4" fill="${c}"/><rect x="${x-2}" y="0" width="4" height="8" fill="${c}"/>`).join('');
+      if (i === 1) return `<rect x="40" y="88" width="220" height="8" rx="3" fill="${c}"/>` + [60,100,140,180,220].map(x => `<circle cx="${x+10}" cy="92" r="3" fill="#16131D"/>`).join('');
+      return `<rect x="90" y="80" width="120" height="10" rx="3" fill="${c}"/>` + Array.from({length:8}, (_,k) => `<rect x="${98+k*14}" y="90" width="4" height="48" fill="${c}"/>`).join('');
+    };
+    const show = () => {
+      const i = +slider.value, m = methods[i];
+      elec.innerHTML = electrodes(i);
+      info.innerHTML = `<h3 style="margin-top:0">${esc(m.name)}</h3><p>${esc(m.where)} ${esc(m.text)}</p>
+        ${meter('Signal detail', m.detail, m.detail > 80 ? 'Single neurons' : m.detail > 50 ? 'High' : 'Low')}
+        ${meter('Surgery and risk', m.risk, m.risk > 80 ? 'Highest' : m.risk > 50 ? 'Surgery needed' : 'None')}
+        ${meter('Ease of use', m.ease, m.ease > 80 ? 'Very easy' : m.ease > 30 ? 'Hospital only' : 'Specialized labs')}
+        ${facts([['Used for', m.ex],['In our club', m.proj]])}`;
+      slider.setAttribute('aria-valuetext', m.name);
+    };
+    slider.addEventListener('input', show);
+    show();
+  }
+
+  /* ---- Explore: 4. Brain waves ---- */
+  const bands = [
+    {id:'delta', name:'Delta', range:'0.5–4 Hz', show:2, amp:0.85, when:'Deep, dreamless sleep', proj:'Sleep research'},
+    {id:'theta', name:'Theta', range:'4–8 Hz', show:6, amp:0.7, when:'Drowsiness, light sleep, and memory', proj:'Memory and meditation studies'},
+    {id:'alpha', name:'Alpha', range:'8–12 Hz', show:10, amp:0.6, when:'Relaxed and awake, especially with eyes closed', proj:'Relaxation and focus tracking'},
+    {id:'beta', name:'Beta', range:'13–30 Hz', show:20, amp:0.4, when:'Active thinking, focus, and movement', proj:'Our EEG focus tracker'},
+    {id:'gamma', name:'Gamma', range:'30+ Hz', show:40, amp:0.25, when:'Intense focus and combining information', proj:'Attention research'}
+  ];
+  let band = bands[2];
+  {
+    const chipsEl = $('waveChips'), info = $('waveInfo');
+    chipsEl.innerHTML = bands.map(b => `<button class="chip" type="button" data-b="${b.id}" aria-pressed="false">${esc(b.name)}</button>`).join('');
+    const pick = id => {
+      band = bands.find(b => b.id === id);
+      chipsEl.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.b === id));
+      info.innerHTML = [['Frequency', band.range],['When it shows up', band.when],['Useful for', band.proj]].map(([k,v]) => `<div class="fact"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('');
+    };
+    chipsEl.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) pick(b.dataset.b); });
+    pick('alpha');
+  }
+  const waveFn = t => band.amp * Math.sin(2*Math.PI*band.show*t) + 0.04*Math.sin(t*211);
+  scope($('waveCanvas'), () => waveFn, {speed:0.15, span:1, amp:0.42, width:2, colors: () => css('--lavender')});
 
   /* Lists */
-  $('areas').innerHTML = areas.map(([t,d])=>`<li><strong>${esc(t)}</strong><span>${esc(d)}</span></li>`).join('');
+  $('areas').innerHTML = areas.map(([t,d,k])=>`<li><span class="ic" aria-hidden="true"><svg><use href="#i-${k}"/></svg></span><strong>${esc(t)}</strong><span>${esc(d)}</span></li>`).join('');
   $('projList').innerHTML = projects.map(([k,t,d])=>`<article class="proj"><span class="label">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
   $('evList').innerHTML = events.map(([d,t,x])=>`<div class="ev"><time>${esc(d)}</time><div><h3>${esc(t)}</h3><p>${esc(x)}</p></div></div>`).join('');
   $('founderList').innerHTML = founders.map(([n,r,b])=>`<article class="founder"><div class="avatar"><svg aria-hidden="true"><use href="#person"/></svg></div><div><h3>${esc(n)}</h3><div class="role">${esc(r)}</div><p>${esc(b)}</p></div></article>`).join('');
