@@ -216,7 +216,7 @@ input[type=range]{width:100%;accent-color:var(--blue-deep);height:28px;cursor:po
 .avatar{aspect-ratio:1;border-radius:50%;background:var(--panel);border:1.5px solid var(--line);display:grid;place-items:center}
 .avatar svg{width:42%;color:var(--lavender);opacity:.7}
 .person strong{display:block;font-weight:600}
-.person strong a{color:inherit;text-decoration:none}.person strong a:hover{text-decoration:underline}
+.founder h3 a,.person strong a{color:inherit;text-decoration:none}.founder h3 a:hover,.person strong a:hover{text-decoration:underline}
 .person span{font-size:14px;color:var(--muted)}
 .person.open strong{color:var(--blue-light)}
 .teamcta{margin-top:20px;color:var(--muted)}
@@ -558,11 +558,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     ['Lab tour','Lab tours','See neurotech research up close.']
   ];
   const founders = [
-    ['Maya Vincent','Co-Founder & Co-President','Computer Science, Class of 2029'],
-    ['Aizada Yernar','Co-Founder & Co-President','Neurobiology and Economics, Class of 2030']
+    ['Maya Vincent','Co-Founder & Co-President','Computer Science, Class of 2029','https://www.linkedin.com/in/maya-vincent-130ba136a/'],
+    ['Aizada Yernar','Co-Founder & Co-President','Neurobiology and Economics, Class of 2030','https://www.linkedin.com/in/aizada-yernar/']
   ];
   const team = [
-    ['Anirudh Sribhasyam','Research Lead','Computer Science and Biology, Class of 2030'],
+    ['Anirudh Sribhasyam','Research Lead','Computer Science and Biology, Class of 2030','https://www.linkedin.com/in/anirudhsribhasyam/'],
     ['Nolan Doherty','Outreach Lead','Microbiology, Class of 2029','https://www.linkedin.com/in/nolandoherty1/'],
     ['Recruiting!','Operations Lead',''],
     ['Recruiting!','Finance Lead',''],
@@ -775,7 +775,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   $('areas').innerHTML = areas.map(([t,d,k])=>`<li><span class="ic" aria-hidden="true"><svg><use href="#i-${k}"/></svg></span><strong>${esc(t)}</strong><span>${esc(d)}</span></li>`).join('');
   $('projList').innerHTML = projects.map(([k,t,d])=>`<article class="proj"><span class="label">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
   $('evList').innerHTML = events.map(([d,t,x])=>`<div class="ev"><time>${esc(d)}</time><div><h3>${esc(t)}</h3><p>${esc(x)}</p></div></div>`).join('');
-  $('founderList').innerHTML = founders.map(([n,r,b])=>`<article class="founder"><div class="avatar"><svg aria-hidden="true"><use href="#person"/></svg></div><div><h3>${esc(n)}</h3><div class="role">${esc(r)}</div><p>${esc(b)}</p></div></article>`).join('');
+  $('founderList').innerHTML = founders.map(([n,r,b,u])=>`<article class="founder"><div class="avatar"><svg aria-hidden="true"><use href="#person"/></svg></div><div><h3>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)}</h3><div class="role">${esc(r)}</div><p>${esc(b)}</p></div></article>`).join('');
   $('teamList').innerHTML = team.map(([n,r,d,u])=>`<li class="person${n==='Recruiting!'?' open':''}"><div class="avatar"><svg aria-hidden="true"><use href="#person"/></svg></div><div><strong>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)}</strong><span>${esc(r)}${d?' · '+esc(d):''}</span></div></li>`).join('');
 }
 </script>
